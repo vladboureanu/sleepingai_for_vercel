@@ -15,7 +15,7 @@ export default function LoginPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value
     }));
@@ -26,11 +26,11 @@ export default function LoginPage() {
       alert('Please accept the terms and privacy policy');
       return;
     }
-    
+
     setIsLoading(true);
-    
+
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       router.push('/dashboard');
     } catch (error) {
       console.error('Login failed:', error);
@@ -63,7 +63,7 @@ export default function LoginPage() {
       {/* Login Card - Smaller size */}
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-3xl">
         <h2 className="text-2xl font-medium text-gray-800 mb-8">Log In</h2>
-        
+
         {/* Horizontal Two Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left Column - Form Fields */}
@@ -90,7 +90,7 @@ export default function LoginPage() {
               </label>
               <div className="relative">
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
@@ -119,7 +119,7 @@ export default function LoginPage() {
               </button>
             </div>
 
-            {/* Or Login with - Centered under forgot password with lines */}
+            {/* Or Login with */}
             <div className="text-center mt-8">
               <div className="flex items-center justify-center mb-4">
                 <div className="flex-1 border-t border-gray-300"></div>
@@ -172,10 +172,10 @@ export default function LoginPage() {
               </label>
             </div>
 
-            {/* Sign Up Link - Much lower with more spacing */}
+            {/* Sign Up Link */}
             <div className="text-center mt-20">
               <span className="text-sm text-gray-600">
-                Don't have an account?{' '}
+                Don&apos;t have an account?{' '}
                 <button
                   onClick={handleSignUp}
                   className="text-purple-600 hover:text-purple-700 font-medium hover:underline transition-colors duration-200"

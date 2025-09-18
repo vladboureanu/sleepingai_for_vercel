@@ -137,7 +137,7 @@ export default function PlayerControls({ onNavigate, storyTitle = "Road to Slumb
           <p className={`leading-relaxed text-base transition-colors duration-300 ${
             darkMode ? 'text-gray-200' : 'text-gray-700'
           }`}>
-            As the last ember of sunlight disappeared behind the mountains, Elara tightened her cloak and stepped into the forest. The trees whispered secrets in a language only the wind understood, but she wasn't afraid. Deep in her pocket, the silver compass she found in her grandmother's attic began to glow its needle pointing toward something that didn't exist on any map. As the last ember of sunlight disappeared behind the mountains, Elara tightened her cloak and stepped into the forest. The trees whispered secrets in a language only the wind understood, but she wasn't afraid. Deep in her pocket, the silver compass she found in her grandmother's attic began to glow its needle pointing towards.
+            {"As the last ember of sunlight disappeared behind the mountains, Elara tightened her cloak and stepped into the forest. The trees whispered secrets in a language only the wind understood, but she wasn't afraid. Deep in her pocket, the silver compass she found in her grandmother's attic began to glow its needle pointing toward something that didn't exist on any map. As the last ember of sunlight disappeared behind the mountains, Elara tightened her cloak and stepped into the forest. The trees whispered secrets in a language only the wind understood, but she wasn't afraid. Deep in her pocket, the silver compass she found in her grandmother's attic began to glow its needle pointing towards."}
           </p>
         </div>
 

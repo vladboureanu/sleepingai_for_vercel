@@ -14,17 +14,17 @@ export default function ForgotPasswordPage() {
       alert('Please enter your email address');
       return;
     }
-    
+
     if (!/\S+@\S+\.\S+/.test(email)) {
       alert('Please enter a valid email address');
       return;
     }
-    
+
     setIsLoading(true);
-    
+
     try {
       // Simulate API call to send reset code
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       setIsCodeSent(true);
     } catch (error) {
       console.error('Failed to send reset code:', error);
@@ -53,8 +53,9 @@ export default function ForgotPasswordPage() {
         <button
           onClick={handleBackToLogin}
           className="absolute top-6 left-6 text-gray-400 hover:text-gray-600 transition-colors duration-200"
+          aria-label="Back to login"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
@@ -66,16 +67,17 @@ export default function ForgotPasswordPage() {
           <>
             {/* Description */}
             <p className="text-sm text-gray-600 mb-8 text-center leading-relaxed">
-              Don't worry! It happens. Please enter the email associated with your account.
+              Don&apos;t worry! It happens. Please enter the email associated with your account.
             </p>
 
             {/* Email Field and Send Code Button - Same line */}
             <div className="mb-8">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">
                 Email
               </label>
               <div className="flex gap-3">
                 <input
+                  id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -90,7 +92,7 @@ export default function ForgotPasswordPage() {
                 >
                   {isLoading ? (
                     <div className="flex items-center justify-center gap-2">
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       Sending...
                     </div>
                   ) : (
@@ -105,14 +107,14 @@ export default function ForgotPasswordPage() {
             {/* Success Message */}
             <div className="text-center mb-8">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <h3 className="text-lg font-medium text-gray-800 mb-2">Check Your Email</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                We've sent a password reset code to <strong>{email}</strong>. 
-                Please check your inbox and follow the instructions to reset your password.
+                We&apos;ve sent a password reset code to <strong>{email}</strong>. Please check your inbox and follow the
+                instructions to reset your password.
               </p>
             </div>
 
@@ -127,7 +129,7 @@ export default function ForgotPasswordPage() {
             {/* Resend Code Link */}
             <div className="text-center mt-4">
               <span className="text-sm text-gray-600">
-                Didn't receive the code?{' '}
+                Didn&apos;t receive the code?{' '}
                 <button
                   onClick={() => {
                     setIsCodeSent(false);
